@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>धनतेरस की शुभकामनाएं</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0c001c; /* गहरे रंग का बैकग्राउंड ताकि पटाखे अच्छे दिखें */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column; /* कंटेंट को ऊपर-नीचे रखने के लिए */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- प्रोफेशनल फायरक्रैकर कैनवास --- */
+        #fireworks-canvas {
+            position: fixed; /* स्क्रीन पर फिक्स रहेगा */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* सबसे पीछे रहेगा */
+        }
+        /* ----------------------------------- */
+
+        .container {
+            background: linear-gradient(135deg, #ff9933, #ff6600);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: white;
+            max-width: 500px;
+            width: 90%; /* स्क्रीन के हिसाब से चौड़ाई */
+            border: 4px solid #fff;
+            position: relative; 
+            z-index: 1; /* एनीमेशन के ऊपर रहेगा */
+            margin-top: 20px;
+        }
+        h1 {
+            font-size: clamp(1.8em, 5vw, 2.2em); /* स्क्रीन के हिसाब से फॉन्ट साइज */
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+        .dhanteras-gif {
+            max-width: 80%;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid #fff;
+            margin-bottom: 20px;
+        }
+        .greeting-message {
+            font-size: clamp(1.2em, 4vw, 1.5em);
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        .name-input {
+            width: calc(100% - 24px);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .share-button {
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .share-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- विज्ञापन के लिए कंटेनर --- */
+        #ads-container {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 25px; /* शुभकामना बॉक्स से दूरी */
+            padding: 10px;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+        /* -------------------------------- */
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- प्रोफेशनल फायरक्रैकर एनीमेशन के लिए कैनवास -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- शुभकामनाओं का मुख्य बॉक्स -->
+    <div class="container">
+        <!-- आपकी 'dhanteras.gif' इमेज यहाँ लगेगी -->
+        <img src="dhanteras.gif" alt="Happy Dhanteras" class="dhanteras-gif">
+        
+        <h1 id="greeting-text">आपको और आपके परिवार को धनतेरस की शुभकामनाएं</h1>
+        
+        <div class="greeting-message" id="sender-name-display"></div>
+        
+        <input type="text" id="nameInput" class="name-input" placeholder="यहाँ अपना नाम लिखें">
+        
+        <button onclick="shareOnWhatsApp()" class="share-button">WhatsApp पर भेजें</button>
+    </div>
+
+    <!-- विज्ञापन के लिए कंटेनर -->
+    <div id="ads-container">
+        <!-- अपना विज्ञापन (ADS) कोड यहाँ पेस्ट करें -->
+        <!-- उदाहरण: <img src="ad-placeholder.png" alt="Advertisement"> -->
+    </div>
+
+    <!-- जावास्क्रिप्ट कोड -->
+    <script>
+        // --- व्हाट्सएप शेयरिंग फंक्शन ---
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            
+            if (senderName) {
+                const senderNameDisplay = document.getElementById('sender-name-display');
+                senderNameDisplay.innerText = `${decodeURIComponent(senderName)} की तरफ से`;
+            }
+        };
+
+        function shareOnWhatsApp() {
+            const nameInput = document.getElementById('nameInput').value;
+            if (nameInput.trim() === "") {
+                alert("कृपया अपना नाम लिखें!");
+                return;
+            }
+            
+            const encodedName = encodeURIComponent(nameInput);
+            const baseURL = window.location.href.split('?')[0];
+            const shareableLink = `${baseURL}?name=${encodedName}`;
+            
+            const message = `✨ *${nameInput}* की तरफ से आपको और आपके परिवार को धनतेरस की हार्दिक शुभकामनाएं! ✨\n\nमेरी तरफ से यह विशेष शुभकामना संदेश देखने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n\n${shareableLink}`;
+            
+            const whatsappURL = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // --- प्रोफेशनल फायरक्रैकर एनीमेशन का कोड ---
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let fireworks = [];
+        let particles = [];
+
+        function Firework(sx, sy, tx, ty) {
+            this.x = sx;
+            this.y = sy;
+            this.sx = sx;
+            this.sy = sy;
+            this.tx = tx;
+            this.ty = ty;
+            this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2));
+            this.distanceTraveled = 0;
+            this.coordinates = [];
+            this.coordinateCount = 3;
+            while(this.coordinateCount--) {
+                this.coordinates.push([this.x, this.y]);
+            }
+            this.angle = Math.atan2(ty - sy, tx - sx);
+            this.speed = 2;
+            this.acceleration = 1.05;
+            this.brightness = Math.random() * 50 + 50;
+            this.targetRadius = 1;
+        }
+
+        Firework.prototype.update = function(index) {
+            this.coordinates.pop();
+            this.coordinates.unshift([this.x, this.y]);
+            if (this.targetRadius < 8) {
+                this.targetRadius += 0.3;
+            } else {
+                this.targetRadius = 1;
+            }
+            this.speed *= this.acceleration;
+            let vx = Math.cos(this.angle) * this.speed;
+            let vy = Math.sin(this.angle) * this.speed;
+            this.distanceTraveled = Math.sqrt(Math.pow(this.x - this.sx, 2) + Math.pow(this.y - this.sy, 2));
+            if (this.distanceTraveled >= this.distanceToTarget) {
+                createParticles(this.tx, this.ty);
+                fireworks.splice(index, 1);
+            } else {
+                this.x += vx;
+                this.y += vy;
+            }
+        }
+
+        Firework.prototype.draw = function() {
+            ctx.beginPath();
+            ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+            ctx.lineTo(this.x, this.y);
+            ctx.strokeStyle = 'hsl(' + Math.random() * 360 + ', 100%, ' + this.brightness + '%)';
+            ctx.stroke();
+        }
+
+        function Particle(x, y) {
+            this.x = x;
+            this.y = y;
+            this.coordinates = [];
+            this.coordinateCount = 5;
+            while(this.coordinateCount--) {
+                this.coordinates.push([this.x, this.y]);
+            }
+            this.angle = Math.random() * Math.PI * 2;
+            this.speed = Math.random() * 10 + 1;
+            this.friction = 0.95;
+            this.gravity = 1;
+            this.hue = Math.random() * 360;
+            this.brightness = Math.random() * 50 + 50;
+            this.alpha = 1;
+            this.decay = Math.random() * 0.03 + 0.015;
+        }
+
+        Particle.prototype.update = function(index) {
+            this.coordinates.pop();
+            this.coordinates.unshift([this.x, this.y]);
+            this.speed *= this.friction;
+            this.x += Math.cos(this.angle) * this.speed;
+            this.y += Math.sin(this.angle) * this.speed + this.gravity;
+            this.alpha -= this.decay;
+            if (this.alpha <= this.decay) {
+                particles.splice(index, 1);
+            }
+        }
+
+        Particle.prototype.draw = function() {
+            ctx.beginPath();
+            ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+            ctx.lineTo(this.x, this.y);
+            ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+            ctx.stroke();
+        }
+
+        function createParticles(x, y) {
+            let particleCount = 30;
+            while(particleCount--) {
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function loop() {
+            requestAnimationFrame(loop);
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter';
+            
+            let i = fireworks.length;
+            while(i--) {
+                fireworks[i].draw();
+                fireworks[i].update(i);
+            }
+
+            let j = particles.length;
+            while(j--) {
+                particles[j].draw();
+                particles[j].update(j);
+            }
+
+            if (Math.random() < 0.05) {
+                let sx = canvas.width / 2;
+                let sy = canvas.height;
+                let tx = Math.random() * canvas.width;
+                let ty = Math.random() * canvas.height / 2;
+                fireworks.push(new Firework(sx, sy, tx, ty));
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        loop();
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'a444894b86be54d053f9347239548b0c',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/a444894b86be54d053f9347239548b0c/invoke.js"></script>
